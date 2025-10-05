@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizzard - Test Your Knowledge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="light-theme"> <!-- Homepage Section -->
+    <div id="homepage" class="page active">
+        <div class="container">
+            <header class="header">
+                <h1 class="logo">🎯 Quizzard </h1>
+                <p class="tagline">Challenge yourself with our interactive quizzes!</p> <button id="theme-toggle"
+                    class="btn btn-secondary theme-toggle">🌙 Dark Mode</button>
+                <p class="rule">RULE : You Have to Face 10 Questions & Your timer will run right from the beginning.You have to answer as soon as you can. It will be a test of accuracy indeed. Let's Go and test yourself!</p>
+            </header>
+            <div class="quiz-setup">
+                <div class="setup-section"> <label for="category-select">Choose a Category:</label> <select
+                        id="category-select" class="select-box">
+                        <option value="">-- Select Category --</option>
+                        <option value="sports">🏆 Sports</option>
+                        <option value="history">📜 History</option>
+                        <option value="novels">📚 Novels & Literature</option>
+                        <option value="science">🔬 Science</option>
+                        <option value="technology">💻 Technology</option>
+                        <option value="movies">🎬 Movies</option>
+                        <option value="mythology">🔱 Indian Mythology</option>
+                    </select> </div>
+                <div class="setup-section"> <label for="difficulty-select">Select Difficulty:</label> <select
+                        id="difficulty-select" class="select-box">
+                        <option value="">-- Select Difficulty --</option>
+                        <option value="easy">🟢 Easy</option>
+                        <option value="medium">🟡 Medium</option>
+                        <option value="hard">🔴 Hard</option>
+                    </select> </div> <button id="start-quiz-btn" class="btn btn-primary" disabled>Start Quiz</button>
+                <p class="error-message" id="error-message"></p>
+            </div>
+            <div class="leaderboard-section">
+                <h3>🏅 Top Scores</h3>
+                <div id="leaderboard-list" class="leaderboard-list"></div>
+            </div>
+        </div>
+    </div> <!-- Quiz Page Section -->
+    <div id="quiz-page" class="page">
+        <div class="container">
+            <div class="quiz-header">
+                <div class="quiz-info"> <span class="category-badge" id="current-category"></span> <span
+                        class="difficulty-badge" id="current-difficulty"></span> </div>
+                <div class="quiz-stats">
+                    <div class="stat"> <span class="stat-label">Score:</span> <span class="stat-value"
+                            id="score-display">0</span> </div>
+                    <div class="stat"> <span class="stat-label">Question:</span> <span class="stat-value"
+                            id="question-counter">1/10</span> </div>
+                    <div class="stat timer"> <span class="stat-label">Time:</span> <span class="stat-value"
+                            id="timer-display">00:00</span> </div>
+                </div>
+            </div>
+            <div class="quiz-content">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="question-section">
+                    <h2 class="question-text" id="question-text"></h2>
+                </div>
+                <div class="options-section" id="options-section"> <!-- Options will be dynamically inserted here -->
+                </div>
+                <div class="feedback-section" id="feedback-section"></div> <button id="next-question-btn"
+                    class="btn btn-secondary" style="display: none;">Next Question</button>
+            </div>
+        </div>
+    </div> <!-- Result Page Section -->
+    <div id="result-page" class="page">
+        <div class="container">
+            <div class="result-card">
+                <h1 class="result-title">Quiz Complete! 🎉</h1>
+                <div class="score-display-large">
+                    <div class="score-circle"> <span class="final-score" id="final-score">0</span> <span
+                            class="score-total">/ <span id="total-questions">10</span></span> </div>
+                </div>
+                <div class="result-details">
+                    <p class="percentage" id="percentage-display">0%</p>
+                    <p class="performance-message" id="performance-message"></p>
+                    <p class="time-taken">Time Taken: <span id="time-taken">00:00</span></p>
+                </div>
+                <div class="result-actions"> <button id="restart-quiz-btn" class="btn btn-primary">Restart Quiz</button>
+                    <button id="home-btn" class="btn btn-secondary">Back to Home</button> </div>
+            </div>
+        </div>
+    </div>
+    
+   
+
+<script src="quizdata.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+</html>
